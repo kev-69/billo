@@ -52,7 +52,7 @@ export class Payments {
       amountPesewas: amount,
       reference,
       callbackUrl: `${this.cfg.PUBLIC_BASE_URL}/pay/callback`,
-      metadata: { client_id: client.id, client_code: client.code, months, source: "billing-api" },
+      metadata: { client_id: client.id, client_code: client.code, months, source: "billo" },
     });
     await this.db.query(`UPDATE payment_intents SET authorization_url = $2 WHERE reference = $1`, [reference, authorizationUrl]);
     return authorizationUrl;

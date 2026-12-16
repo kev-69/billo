@@ -18,7 +18,7 @@ flowchart LR
   end
   subgraph Edge["Cloudflare → Traefik (TLS)"]
   end
-  subgraph App["billing-api container"]
+  subgraph App["billo container"]
     PAY["/pay/* public pages"]
     WH["/webhooks/paystack"]
     DASH["/dashboard (session cookie)"]

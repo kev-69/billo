@@ -1,7 +1,7 @@
-# billing-api
+# Billo
 
-[![CI](https://github.com/kev-69/billing-api/actions/workflows/ci.yml/badge.svg)](https://github.com/kev-69/billing-api/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/kev-69/billing-api/actions/workflows/codeql.yml/badge.svg)](https://github.com/kev-69/billing-api/actions/workflows/codeql.yml)
+[![CI](https://github.com/kev-69/billo/actions/workflows/ci.yml/badge.svg)](https://github.com/kev-69/billo/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/kev-69/billo/actions/workflows/codeql.yml/badge.svg)](https://github.com/kev-69/billo/actions/workflows/codeql.yml)
 
 Monthly billing for hosted client sites. It bills each client on the 28th of every month and sends the bill by WhatsApp, SMS or email. Clients pay through Paystack (Mobile Money or card) and get reminders until they've paid. You get an alert when a client goes more than 2 months without paying.
 
