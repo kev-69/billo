@@ -2,6 +2,7 @@
   "name": "billo",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Monthly hosting billing: Paystack payments, WhatsApp/SMS/email bills and reminders",
   "engines": {
