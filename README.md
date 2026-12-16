@@ -1,3 +1,5 @@
+<img src="assets/favicon.svg" width="72" height="72" alt="Billo logo">
+
 # Billo
 
 [![CI](https://github.com/kev-69/billo/actions/workflows/ci.yml/badge.svg)](https://github.com/kev-69/billo/actions/workflows/ci.yml)

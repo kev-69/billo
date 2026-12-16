@@ -423,6 +423,24 @@ describe.skipIf(!url)("billing flow (Postgres)", () => {
       await app.close();
     });
 
+    it("serves the favicon set and links it from every page", async () => {
+      const app = buildServer({ db, cfg, payments, daily, admin: new AdminService(db, cfg) }, { logger: false });
+      const svg = await app.inject({ url: "/favicon.svg" });
+      expect(svg.headers["content-type"]).toContain("image/svg+xml");
+      expect(svg.body).not.toContain("<script");
+      expect(svg.headers["content-security-policy"]).toContain("default-src 'none'");
+      for (const url of ["/favicon.ico", "/apple-touch-icon.png"]) {
+        const png = await app.inject({ url });
+        expect(png.headers["content-type"]).toBe("image/png");
+        expect(png.rawPayload.subarray(1, 4).toString()).toBe("PNG");
+      }
+      const c = await addClient("alpha", 250);
+      for (const url of ["/dashboard/login", `/pay/${c.pay_token}`]) {
+        expect((await app.inject({ url })).body).toContain('<link rel="icon" href="/favicon.svg"');
+      }
+      await app.close();
+    });
+
     it("sends a strict Content-Security-Policy whose script hash matches the page's own script", async () => {
       const app = buildServer({ db, cfg, payments, daily, admin: new AdminService(db, cfg) }, { logger: false });
       const c = await addClient("alpha", 250);

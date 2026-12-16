@@ -7,6 +7,7 @@ import { PaymentError } from "../../payments.js";
 import { html, raw, THEME_CSS, type Html } from "../dashboard/html.js";
 import type { Deps } from "../server.js";
 import { htmlSecurityHeaders, scriptHash } from "../security.js";
+import { ICON_LINKS } from "../icons.js";
 
 /**
  * Client-facing pages: the payment page (/pay/:token) and the page Paystack returns to after checkout.
@@ -74,7 +75,7 @@ function page(reply: FastifyReply, opts: { title: string; business: string; body
   const doc = html`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#000000">${opts.refreshSeconds ? html`<meta http-equiv="refresh" content="${opts.refreshSeconds}">` : ""}
-<title>${opts.title} · ${opts.business}</title><style>${raw(CSS)}</style></head>
+<title>${opts.title} · ${opts.business}</title>${raw(ICON_LINKS)}<style>${raw(CSS)}</style></head>
 <body><div class="wrap">
   <div class="brand"><span class="brand-mark" aria-hidden="true">${opts.business.trim().slice(0, 1).toUpperCase()}</span>${opts.business}<span class="brand-sub">Billing</span></div>
   ${opts.body}

@@ -1,5 +1,6 @@
 /** Tiny server-side HTML kit for the dashboard: escaping, layout, badges, stat tiles, bar chart. */
 import { scriptHash } from "../security.js";
+import { ICON_LINKS } from "../icons.js";
 
 export function esc(s: unknown): string {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -132,7 +133,7 @@ export function layout(opts: LayoutOpts, body: Html): string {
   return `<!DOCTYPE html>${html`<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>${opts.title} · ${opts.business} Billing</title>
+<title>${opts.title} · ${opts.business} Billing</title>${raw(ICON_LINKS)}
 <style>${raw(CSS)}</style>
 </head><body>
 ${opts.authed === false ? "" : html`<header class="topbar"><div class="topbar-inner">

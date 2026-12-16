@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Billo</title>
+  <rect width="64" height="64" fill="#f26522"/>
+  <rect x="15" y="9" width="9" height="46" fill="#0c0c0c"/>
+  <circle cx="35.5" cy="40.5" r="10" fill="none" stroke="#0c0c0c" stroke-width="9"/>
+</svg>

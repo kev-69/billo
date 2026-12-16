@@ -8,6 +8,7 @@ import { adminRoutes } from "./routes/admin.js";
 import { dashboardRoutes } from "./routes/dashboard.js";
 import { payRoutes } from "./routes/pay.js";
 import { webhookRoutes } from "./routes/webhooks.js";
+import { registerIcons } from "./icons.js";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -60,6 +61,7 @@ export function buildServer(deps: Deps, opts: { logger?: boolean | object } = {}
   });
 
   app.get("/", async (_req, reply) => reply.redirect("/dashboard", 302));
+  registerIcons(app);
 
   app.register(adminRoutes(deps), { prefix: "/admin" });
   app.register(dashboardRoutes(deps), { prefix: "/dashboard" });
